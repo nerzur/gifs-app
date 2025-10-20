@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { environment } from '@environments/environment';
 import { GiphyResponse } from '../interfaces/giphy.interfaces';
 import { GifMapper } from '../mapper/gif.mapper';
 import { Gif } from '../interfaces/gif.interface';
-import { map } from 'rxjs';
+import { map, tap } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class GifService {
@@ -13,6 +13,9 @@ export class GifService {
 
   trendingGifs = signal<Gif[]>([]);
   trendingGifsLoading = signal<boolean>(true);
+
+  searchHistory = signal<Record<string, Gif[]>>({});
+  searchHistoryKeys = computed(() => Object.keys(this.searchHistory()));
 
   constructor() {
     // this.searchGifs('cats');
@@ -46,7 +49,12 @@ export class GifService {
         bundle: 'messaging_non_clips',
       },
     }).pipe(
-      map(response=> GifMapper.mapGiphyItemsToGifyArray(response.data))
+      map(response => GifMapper.mapGiphyItemsToGifyArray(response.data)), //hacer map a los objetos para convertirlos en objetos Gif
+      tap(items => {
+        this.searchHistory.update((history) => ({ //actualizar los objetos del historial con las nuevas busquedas
+          ...history, [query.toLowerCase()]: items
+        }));
+      })
       //TODO Manejar historial
     );
     //   .subscribe((response) => {
