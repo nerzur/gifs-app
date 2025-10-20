@@ -23,6 +23,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'history/:query',
+        loadComponent: () =>
+          import('./gifs/pages/gif-history/gif-history.component').then(
+            (m) => (m as any).GifHistoryComponent || (m as any).default
+          ),
+      },
+      {
         path: '**',
         redirectTo: 'trending',
       }
