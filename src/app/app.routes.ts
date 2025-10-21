@@ -1,10 +1,13 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from './shared/guard/auth.guard';
+import { canActivateAuthRole } from './shared/guard/auth.guard';
 
 export const routes: Routes = [
   {
     path: 'dashboard',
-    canActivate: [AuthGuard],
+    canActivate: [canActivateAuthRole],
+    data: {
+      role: 'user' // Specify the required role for this route
+    },
     loadComponent: () =>
       import('./gifs/pages/dashboard-page/dashboard-page.component').then(
         (m) => (m as any).DashboardPageComponent || (m as any).default
@@ -37,6 +40,24 @@ export const routes: Routes = [
       }
     ]
   },
+  {
+    path: 'forbidden',
+    loadComponent: () =>
+      import('./shared/forbiden-page/forbiden-page.component').then(
+        (m) => (m as any).ForbidenPageComponent || (m as any).default
+      )
+  },
+  // {
+  //   path: 'aa',
+  //   canActivate: [canActivateAuthRole],
+  //   data: {
+  //     role: 'user' // Specify the required role for this route
+  //   },
+  //   loadComponent: () =>
+  //     import('./shared/forbiden-page/forbiden-page.component').then(
+  //       (m) => (m as any).ForbidenPageComponent || (m as any).default
+  //     )
+  // },
 
 
 

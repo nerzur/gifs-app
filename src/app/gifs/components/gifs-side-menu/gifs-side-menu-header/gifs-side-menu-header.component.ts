@@ -19,7 +19,7 @@ export class GifsSideMenuHeaderComponent {
       console.log(this.userProfile);
     });
 
-    console.log(this.keycloakService.getRoles());
+    console.log({roles : this.keycloakService.getRoles()});
 
   }
 
