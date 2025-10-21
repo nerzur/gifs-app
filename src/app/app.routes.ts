@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './shared/guard/auth.guard';
 
 export const routes: Routes = [
   {
     path: 'dashboard',
+    canActivate: [AuthGuard],
     loadComponent: () =>
       import('./gifs/pages/dashboard-page/dashboard-page.component').then(
         (m) => (m as any).DashboardPageComponent || (m as any).default
