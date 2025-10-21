@@ -1,5 +1,18 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-  @for (item of gifs(); track item) {
-  <gif-list-item [url]="item.url" />
+  @for (item of gifs(); track item.id) {
+    <!-- cada celda tiene un wrapper con altura mínima para que el placeholder ocupe espacio -->
+    <div class="w-full">
+      @defer (on viewport) {
+        <!-- componente real -->
+        <gif-list-item [url]="item.url" />
+      } @placeholder {
+        <!-- skeleton/placeholder con altura fija para que el observer funcione -->
+        <div class="h-40 sm:h-48 md:h-56 bg-gray-200 animate-pulse rounded"></div>
+      } @loading(after 150ms; minimum 300ms) {
+        <div class="h-40 sm:h-48 md:h-56 flex items-center justify-center">
+          <span>Loading…</span>
+        </div>
+      }
+    </div>
   }
 </div>
