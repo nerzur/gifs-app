@@ -10,6 +10,8 @@ const isAccessAllowed = async (
 ): Promise<boolean | UrlTree> => {
   const { authenticated, grantedRoles } = authData;
 
+  console.log(grantedRoles)
+
   const keycloak = inject(Keycloak);
 
   if(!authenticated){
@@ -22,6 +24,7 @@ const isAccessAllowed = async (
     return false;
   }
 
+  //TODO Specify the scope role for this project. The system is currently using any of the role scopes
   const hasRequiredRole = (role: string): boolean =>
     Object.values(grantedRoles.resourceRoles).some((roles) => roles.includes(role));
 

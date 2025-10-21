@@ -6,7 +6,7 @@ export const routes: Routes = [
     path: 'dashboard',
     canActivate: [canActivateAuthRole],
     data: {
-      role: 'user' // Specify the required role for this route
+      role: 'admin' // Specify the required role for this route
     },
     loadComponent: () =>
       import('./gifs/pages/dashboard-page/dashboard-page.component').then(
@@ -47,17 +47,6 @@ export const routes: Routes = [
         (m) => (m as any).ForbidenPageComponent || (m as any).default
       )
   },
-  // {
-  //   path: 'aa',
-  //   canActivate: [canActivateAuthRole],
-  //   data: {
-  //     role: 'user' // Specify the required role for this route
-  //   },
-  //   loadComponent: () =>
-  //     import('./shared/forbiden-page/forbiden-page.component').then(
-  //       (m) => (m as any).ForbidenPageComponent || (m as any).default
-  //     )
-  // },
 
 
 

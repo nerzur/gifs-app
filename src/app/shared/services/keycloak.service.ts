@@ -21,7 +21,12 @@ export class KeycloakOperationService {
   getRoles():string[] {
     const resources:any = this.keycloak.resourceAccess;
     let roles: string[] = resources['web-api'].roles;
+    console.log(resources)
     return roles;
+  }
+
+  getToken(): string {
+    return this.keycloak.token?? '';
   }
   // Add other methods as needed for token access, user info retrieval, etc.}
 }

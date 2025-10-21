@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { DeployService } from './../../services/deploy.service';
+import { Component, inject } from '@angular/core';
 import { GifListComponent } from "../../components/gif-list/gif-list.component";
 import { GifService } from '../../services/gifs.service';
 
@@ -10,5 +11,12 @@ import { GifService } from '../../services/gifs.service';
 export class TrendingPageComponent {
 
   gifService = inject(GifService)
+
+  deployService = inject(DeployService)
+
+  constructor() {
+    this.deployService.loadDeploys();
+    this.gifService.loadTrendingGifs();
+  }
 
 }

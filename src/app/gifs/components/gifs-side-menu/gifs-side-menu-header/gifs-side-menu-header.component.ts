@@ -16,10 +16,10 @@ export class GifsSideMenuHeaderComponent {
   constructor() {
     this.keycloakService.getUserProfile().then((data: any) => {
       this.userProfile = data;
-      console.log(this.userProfile);
+      // console.log(this.userProfile);
     });
 
-    console.log({roles : this.keycloakService.getRoles()});
+    // console.log({roles : this.keycloakService.getRoles()});
 
   }
 

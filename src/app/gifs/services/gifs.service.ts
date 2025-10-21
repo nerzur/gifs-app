@@ -46,7 +46,7 @@ export class GifService {
       const gifs = GifMapper.mapGiphyItemsToGifyArray(response.data);
       this.trendingGifs.set(gifs);
       this.trendingGifsLoading.set(false);
-      console.log(gifs);
+      // console.log(gifs);
     });
   }
 
