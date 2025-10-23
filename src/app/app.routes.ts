@@ -35,8 +35,15 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'deployLogs',
+        loadComponent: () =>
+          import('./gifs/pages/deployLogs-page/deployLogs-page').then(
+            (m) => (m as any).DeployLogsPage || (m as any).default
+          ),
+      },
+      {
         path: '**',
-        redirectTo: 'trending',
+        redirectTo: 'deployLogs',
       }
     ]
   },
